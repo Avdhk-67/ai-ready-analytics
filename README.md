@@ -54,7 +54,7 @@ so the 3-point lead on that sample is within noise; the full test set is the mor
 - **Staging** fixes each source: Google cost in micros and TikTok in cents to dollars, Meta re-delivered rows, double-loaded orders, messy campaign names.
 - **Marts** hold metrics at a stated grain: orders, customers, daily ad performance, monthly channel results (ROAS, CAC, CTR, CPC), retention cohorts, model performance, calibration and ticket volume.
 - **Definitions** for every metric (formula, source, grain, pitfalls) are in [docs/METRICS.md](docs/METRICS.md).
-- **63 checks: 55 pass, 8 warn, 0 error.** The warnings are the planted defects being caught, each with its own count:
+- **38 tests: 30 pass, 8 warn, 0 error** (`dbt build` runs 63 nodes: 9 seeds, 16 models, 38 tests). The warnings are the planted defects being caught, each with its own count:
   14 re-delivered Meta rows, 17 double-loaded orders, 2 missing TikTok days, 23 late-loaded ad rows,
   9 re-scored tickets, 6 unscored tickets, and 1 client-reconciliation miss (TikTok, February).
   Errors are reserved for things that must never happen (revenue not matching the client to the cent,
