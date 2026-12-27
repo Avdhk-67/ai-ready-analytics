@@ -1,0 +1,7 @@
+.venv/
+target/
+logs/
+dev.duckdb
+dev.duckdb.wal
+__pycache__/
+submission/

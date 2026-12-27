@@ -1,0 +1,34 @@
+version: 2
+seeds:
+  - name: raw_orders
+    description: "SYNTHETIC raw order feed. Known defect: some orders are loaded twice."
+    columns:
+      - name: order_id
+        tests:
+          - unique: {config: {severity: warn}}
+          - not_null
+  - name: raw_meta_ads
+    description: "SYNTHETIC Meta export. Known defect: some rows are re-delivered."
+    tests:
+      - unique_combination:
+          arguments: {columns: [date_start, campaign]}
+          config: {severity: warn}
+  - name: raw_tiktok_ads
+    description: "SYNTHETIC TikTok export. Spend is in cents. Known defect: two missing days."
+    tests:
+      - no_date_gaps:
+          arguments: {date_column: stat_date, partition_by: "'tiktok'"}
+          config: {severity: warn}
+      - max_load_lag_days:
+          arguments: {event_date: stat_date, loaded_at: loaded_at, max_days: 3}
+          config: {severity: warn}
+  - name: raw_google_ads
+    description: "SYNTHETIC Google Ads export. Cost is in micros (1,000,000 = 1 USD)."
+    tests:
+      - max_load_lag_days:
+          arguments: {event_date: date, loaded_at: loaded_at, max_days: 3}
+          config: {severity: warn}
+  - name: client_reported_spend
+    description: "SYNTHETIC numbers the client reports themselves. Used to reconcile our spend."
+  - name: client_reported_revenue
+    description: "SYNTHETIC net revenue the client reports. Used to reconcile our revenue."

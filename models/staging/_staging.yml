@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: stg_google_ads
+    description: "Google Ads, one row per date and campaign. Cost converted from micros to USD."
+    tests:
+      - unique_combination: {arguments: {columns: [ad_date, campaign]}}
+  - name: stg_meta_ads
+    description: "Meta Ads, de-duplicated to one row per date and campaign (earliest load wins)."
+    tests:
+      - unique_combination: {arguments: {columns: [ad_date, campaign]}}
+  - name: stg_tiktok_ads
+    description: "TikTok Ads, spend converted from cents to USD."
+    tests:
+      - unique_combination: {arguments: {columns: [ad_date, campaign]}}
+  - name: stg_orders
+    description: "One row per order after removing double-loaded orders. Channel derived from utm_source."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values: {arguments: {values: [completed, refunded, cancelled]}}
+      - name: channel
+        tests:
+          - accepted_values:
+              arguments: {values: [google, meta, tiktok]}
+              config: {where: "channel is not null"}

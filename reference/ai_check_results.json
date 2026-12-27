@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Q1 total ad spend (draft 1)",
+    "ai_first_draft": 59886403205.86,
+    "our_mart": 128482.07999999999,
+    "truth": 129018.31,
+    "ai_error_pct": 46416880.04,
+    "mart_error_pct": -0.42
+  },
+  {
+    "question": "Q1 total ad spend (draft 2)",
+    "ai_first_draft": 131500.27000000002,
+    "our_mart": 128482.07999999999,
+    "truth": 129018.31,
+    "ai_error_pct": 1.92,
+    "mart_error_pct": -0.42
+  },
+  {
+    "question": "Q2 total revenue",
+    "ai_first_draft": 466062.2299999986,
+    "our_mart": 425701.32000000007,
+    "truth": 425701.32,
+    "ai_error_pct": 9.48,
+    "mart_error_pct": 0.0
+  },
+  {
+    "question": "Q3 Google ROAS",
+    "ai_first_draft": 0.2911139723942932,
+    "our_mart": 3.5216753329033894,
+    "truth": 3.5217,
+    "ai_error_pct": -91.73,
+    "mart_error_pct": -0.0
+  },
+  {
+    "question": "Q4 30-day repeat rate",
+    "ai_first_draft": 0.30614704700683004,
+    "our_mart": 0.28123095673369897,
+    "truth": 0.2812,
+    "ai_error_pct": 8.87,
+    "mart_error_pct": 0.01
+  },
+  {
+    "question": "Q5 Meta CAC",
+    "ai_first_draft": 31.44557785467128,
+    "our_mart": 39.387808727948006,
+    "truth": 39.39,
+    "ai_error_pct": -20.17,
+    "mart_error_pct": -0.01
+  }
+]

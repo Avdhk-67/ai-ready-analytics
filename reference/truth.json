@@ -1,0 +1,60 @@
+{
+  "months": {
+    "2026-01": {
+      "spend": 44114.75,
+      "spend_by_channel": {
+        "google": 20399.57,
+        "meta": 14485.44,
+        "tiktok": 9229.74
+      },
+      "net_revenue": 148489.37
+    },
+    "2026-02": {
+      "spend": 40192.34,
+      "spend_by_channel": {
+        "google": 18604.83,
+        "meta": 13259.68,
+        "tiktok": 8327.83
+      },
+      "net_revenue": 129104.2
+    },
+    "2026-03": {
+      "spend": 44711.22,
+      "spend_by_channel": {
+        "google": 20879.34,
+        "meta": 14675.55,
+        "tiktok": 9156.33
+      },
+      "net_revenue": 148107.75
+    }
+  },
+  "total_spend": 129018.31,
+  "total_net_revenue": 425701.32,
+  "customers_with_orders": 4898,
+  "repeat_30d_rate_cohort_jan_feb": 0.2812,
+  "paid_net_revenue": 355510.9,
+  "paid_roas": 2.7555,
+  "channels": {
+    "google": {
+      "spend": 59883.74,
+      "net_revenue": 210891.09,
+      "roas": 3.5217,
+      "new_customers": 2329,
+      "cac": 25.71
+    },
+    "meta": {
+      "spend": 42420.67,
+      "net_revenue": 95671.08,
+      "roas": 2.2553,
+      "new_customers": 1077,
+      "cac": 39.39
+    },
+    "tiktok": {
+      "spend": 26713.9,
+      "net_revenue": 48948.73,
+      "roas": 1.8323,
+      "new_customers": 526,
+      "cac": 50.79
+    }
+  }
+}

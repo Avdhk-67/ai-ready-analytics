@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: fct_orders
+    description: "Grain: one row per order. Cancelled orders are kept and flagged by status."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: net_revenue
+        description: "gross_amount for completed orders; 0 for refunded and cancelled orders."
+        tests: [not_null]
+  - name: dim_customers
+    description: "Grain: one row per known customer. Guest orders (no customer_id) are excluded."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: fct_ad_performance_daily
+    description: "Grain: ad_date x channel x campaign. Spend from ad platforms joined to attributed orders."
+    tests:
+      - unique_combination: {arguments: {columns: [ad_date, channel, campaign]}}
+      - no_date_gaps:
+          arguments: {date_column: ad_date, partition_by: channel}
+          config: {severity: warn}
+  - name: mart_channel_monthly
+    description: "Grain: month x channel. The table AI tools should query for channel performance."
+    columns:
+      - name: roas
+        description: "attributed_net_revenue / spend_usd. See docs/METRICS.md for the full definition."
+      - name: cac_usd
+        description: "spend_usd / new_customers attributed to that channel. See docs/METRICS.md."
+    tests:
+      - unique_combination: {arguments: {columns: [month, channel]}}
+  - name: mart_retention_cohorts
+    description: "Grain: first-order month. Repeat rate shown only for fully observed cohorts."
