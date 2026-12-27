@@ -32,3 +32,19 @@ seeds:
     description: "SYNTHETIC numbers the client reports themselves. Used to reconcile our spend."
   - name: client_reported_revenue
     description: "SYNTHETIC net revenue the client reports. Used to reconcile our revenue."
+  - name: raw_support_tickets
+    description: "Real BANKING77 test messages (never used in training) with SYNTHETIC timestamps, customer links and audit sample."
+    columns:
+      - name: ticket_id
+        tests: [unique, not_null]
+  - name: raw_ticket_predictions
+    description: "Output of the fine-tuned DistilBERT and the TF-IDF baseline. Known defect: some tickets re-scored or not scored (injected)."
+    tests:
+      - unique_combination:
+          arguments: {columns: [ticket_id, model_version]}
+          config: {severity: warn}
+  - name: dim_intents
+    description: "The 77 intents grouped into 7 business categories by simple keyword rules (demo grouping)."
+    columns:
+      - name: intent
+        tests: [unique, not_null]

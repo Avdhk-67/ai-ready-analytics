@@ -6,6 +6,10 @@ seed-paths: [seeds]
 test-paths: [tests]
 macro-paths: [macros]
 analysis-paths: [analyses]
+vars:
+  routing_confidence_threshold: 0.70   # tickets at or above this confidence are auto-routed
+  champion_model: distilbert_ft_v1
+
 clean-targets: [target, dbt_packages]
 
 seeds:

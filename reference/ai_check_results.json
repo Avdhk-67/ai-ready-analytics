@@ -2,7 +2,7 @@
   {
     "question": "Q1 total ad spend (draft 1)",
     "ai_first_draft": 59886403205.86,
-    "our_mart": 128482.07999999999,
+    "our_mart": 128482.08000000002,
     "truth": 129018.31,
     "ai_error_pct": 46416880.04,
     "mart_error_pct": -0.42
@@ -10,7 +10,7 @@
   {
     "question": "Q1 total ad spend (draft 2)",
     "ai_first_draft": 131500.27000000002,
-    "our_mart": 128482.07999999999,
+    "our_mart": 128482.08000000002,
     "truth": 129018.31,
     "ai_error_pct": 1.92,
     "mart_error_pct": -0.42
@@ -18,15 +18,15 @@
   {
     "question": "Q2 total revenue",
     "ai_first_draft": 466062.2299999986,
-    "our_mart": 425701.32000000007,
+    "our_mart": 425701.31999999937,
     "truth": 425701.32,
     "ai_error_pct": 9.48,
-    "mart_error_pct": 0.0
+    "mart_error_pct": -0.0
   },
   {
     "question": "Q3 Google ROAS",
     "ai_first_draft": 0.2911139723942932,
-    "our_mart": 3.5216753329033894,
+    "our_mart": 3.52167533290339,
     "truth": 3.5217,
     "ai_error_pct": -91.73,
     "mart_error_pct": -0.0
@@ -46,5 +46,21 @@
     "truth": 39.39,
     "ai_error_pct": -20.17,
     "mart_error_pct": -0.01
+  },
+  {
+    "question": "Q6 classifier accuracy",
+    "ai_first_draft": 0.887785501489573,
+    "our_mart": 0.9025844930417495,
+    "truth": 0.9028,
+    "ai_error_pct": -1.66,
+    "mart_error_pct": -0.02
+  },
+  {
+    "question": "Q7 auto-route share (70%)",
+    "ai_first_draft": 0.7927957163718968,
+    "our_mart": 0.8737800910865322,
+    "truth": 0.874,
+    "ai_error_pct": -9.29,
+    "mart_error_pct": -0.03
   }
 ]

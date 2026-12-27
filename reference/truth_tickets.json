@@ -1,0 +1,19 @@
+{
+  "tickets": 3080,
+  "audited_tickets": 504,
+  "threshold": 0.7,
+  "models": {
+    "distilbert_ft_v1": {
+      "audit_accuracy": 0.9028,
+      "auto_route_share_all": 0.874,
+      "audit_auto_route_share": 0.8651,
+      "audit_auto_route_accuracy": 0.961
+    },
+    "tfidf_logreg_v1": {
+      "audit_accuracy": 0.873,
+      "auto_route_share_all": 0.7114,
+      "audit_auto_route_share": 0.6944,
+      "audit_auto_route_accuracy": 0.9857
+    }
+  }
+}

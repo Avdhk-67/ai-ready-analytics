@@ -5,3 +5,6 @@ dev.duckdb
 dev.duckdb.wal
 __pycache__/
 submission/
+ml/artifacts/
+ml/results/train.log
+models/distilbert*

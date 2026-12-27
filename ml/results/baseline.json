@@ -1,0 +1,6 @@
+{
+  "model": "TF-IDF + LogisticRegression",
+  "accuracy": 0.8941558441558441,
+  "macro_f1": 0.8944699269235308,
+  "train_seconds": 8.3
+}

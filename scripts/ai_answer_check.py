@@ -7,6 +7,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 con = duckdb.connect(str(ROOT / "dev.duckdb"), read_only=True)
 truth = json.load(open(ROOT / "reference/truth.json"))
+tt = json.load(open(ROOT / "reference/truth_tickets.json"))["models"]["distilbert_ft_v1"]
 one = lambda sql: con.execute(sql).fetchone()[0]
 draft = lambda f: one((ROOT / "ai_check" / f).read_text())
 
@@ -26,6 +27,12 @@ rows = [
     ("Q5 Meta CAC", draft("q5_meta_cac.sql"),
      one("select sum(spend_usd)/sum(new_customers) from marts.mart_channel_monthly where channel='meta'"),
      truth["channels"]["meta"]["cac"]),
+    ("Q6 classifier accuracy", draft("q6_model_accuracy.sql"),
+     one("select accuracy_audited from marts.mart_model_performance where model_version='distilbert_ft_v1'"),
+     tt["audit_accuracy"]),
+    ("Q7 auto-route share (70%)", draft("q7_auto_route_share.sql"),
+     one("select auto_route_share from marts.mart_model_performance where model_version='distilbert_ft_v1'"),
+     tt["auto_route_share_all"]),
 ]
 out = []
 for name, ai, mart, tr in rows:

@@ -25,3 +25,19 @@ models:
           - accepted_values:
               arguments: {values: [google, meta, tiktok]}
               config: {where: "channel is not null"}
+  - name: stg_tickets
+    description: "One row per support ticket."
+    columns:
+      - name: ticket_id
+        tests: [unique, not_null]
+  - name: stg_ticket_predictions
+    description: "One row per ticket and model version (latest score wins)."
+    tests:
+      - unique_combination: {arguments: {columns: [ticket_id, model_version]}}
+    columns:
+      - name: confidence
+        tests:
+          - between_values: {arguments: {min_value: 0, max_value: 1}}
+      - name: predicted_label
+        tests:
+          - relationships: {arguments: {to: ref('dim_intents'), field: intent}}

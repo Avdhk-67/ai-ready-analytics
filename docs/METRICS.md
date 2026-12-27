@@ -17,6 +17,13 @@ All data is **synthetic** (fictional shop "Northwind Outfitters", 1 Jan to 31 Ma
 | **CAC (USD)** | spend / new customers attributed to that channel | `mart_channel_monthly` | Divide by NEW customers, not all customers. |
 | **Platform overcount ratio** | platform-reported conversions / our attributed orders | `mart_channel_monthly` | About 1.3 to 1.5 for Google and Meta. TikTok reports none. |
 | **30-day repeat rate** | customers with another non-cancelled order within 30 days of their first / customers in the cohort | `mart_retention_cohorts`, grain first-order month | Shown only for cohorts where every customer has had 30 days to come back. March shows no value on purpose. |
+| **Champion model** | the model version the business relies on (`champion_model` in `dbt_project.yml`, now `distilbert_ft_v1`) | `fct_ticket_predictions` | "The classifier" is ambiguous when two versions are scored. Always name the version. |
+| **Audited ticket** | a ticket a human labelled with the correct intent (about 15% of tickets) | `stg_tickets.is_audited` | Accuracy can only be measured on these. Never on all tickets. |
+| **Model accuracy** | correct predictions / audited tickets, per model version | `mart_model_performance` | About 500 audited tickets, so the margin of error is roughly 2.6 points. |
+| **Auto-route share** | tickets with confidence at or above 0.70 / all scored tickets | `mart_model_performance` | Needs no label. Depends on how well-calibrated the model's confidence is. |
+| **Auto-route accuracy** | accuracy among audited tickets that were auto-routed | `mart_model_performance` | The quality of what the automation actually sends without a human. |
+| **Calibration gap** | average confidence minus actual accuracy, per confidence bucket | `mart_model_calibration` | Negative = under-confident (right more often than it claims). |
+| **Needs-human share** | tickets below the confidence threshold / tickets, per month and category | `mart_ticket_volume_monthly` | Champion model only. |
 
 ## Rules that apply everywhere
 1. Aggregate to a common grain BEFORE joining two fact tables (fan-out otherwise).

@@ -1,0 +1,36 @@
+{
+  "model": "distilbert-base-uncased (fine-tuned)",
+  "accuracy": 0.9175324675324675,
+  "macro_f1": 0.9176271124130788,
+  "train_seconds": 504.9,
+  "device": "mps",
+  "epochs": 4,
+  "batch_size": 32,
+  "lr": 5e-05,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.9539991160656545,
+      "val_accuracy": 0.7882117882117882,
+      "val_macro_f1": 0.7451176921162727
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.828321709911874,
+      "val_accuracy": 0.8911088911088911,
+      "val_macro_f1": 0.8786047320876317
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3511699046014894,
+      "val_accuracy": 0.9000999000999002,
+      "val_macro_f1": 0.8990773237383839
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.20864102825628106,
+      "val_accuracy": 0.9080919080919081,
+      "val_macro_f1": 0.9064664808484642
+    }
+  ]
+}
